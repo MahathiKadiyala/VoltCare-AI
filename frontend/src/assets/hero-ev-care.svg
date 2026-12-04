@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 400" fill="none" role="img" aria-labelledby="hero-illustration-title">
+  <title id="hero-illustration-title">Electric vehicle diagnostic bay illustration</title>
+  <defs>
+    <linearGradient id="bgGrad" x1="0" y1="0" x2="640" y2="400" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#f0f6ff"/>
+      <stop offset="100%" stop-color="#f8fafc"/>
+    </linearGradient>
+    <linearGradient id="carBody" x1="120" y1="150" x2="520" y2="270" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#2563eb"/>
+      <stop offset="100%" stop-color="#1e40af"/>
+    </linearGradient>
+    <linearGradient id="platformGlow" x1="110" y1="295" x2="530" y2="295" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#bfdbfe" stop-opacity="0.1"/>
+      <stop offset="50%" stop-color="#60a5fa" stop-opacity="0.35"/>
+      <stop offset="100%" stop-color="#bfdbfe" stop-opacity="0.1"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="640" height="400" rx="20" fill="url(#bgGrad)"/>
+
+  <!-- Subtle architectural grid -->
+  <g stroke="#dbeafe" stroke-width="1">
+    <path d="M0 80H640M0 160H640M0 240H640M0 320H640"/>
+    <path d="M128 0V400M256 0V400M384 0V400M512 0V400"/>
+  </g>
+
+  <!-- Diagnostic rings -->
+  <circle cx="320" cy="215" r="148" stroke="#dbeafe" stroke-width="1.5" stroke-dasharray="6 6"/>
+  <circle cx="320" cy="215" r="108" stroke="#bfdbfe" stroke-width="1.5"/>
+
+  <!-- Service bay platform -->
+  <ellipse cx="320" cy="304" rx="220" ry="20" fill="url(#platformGlow)"/>
+  <rect x="120" y="294" width="400" height="8" rx="4" fill="#cbd5e1"/>
+
+  <!-- EV silhouette -->
+  <path d="M124 252c0-18 12-30 34-34l44-8 46-46c12-11 27-16 45-16h82c20 0 38 7 52 21l36 37 46 12c16 4 27 16 27 32v14c0 9-7 16-16 16h-26a40 40 0 0 0-78 0H234a40 40 0 0 0-78 0h-16c-9 0-16-7-16-16v-12Z" fill="url(#carBody)"/>
+  <!-- Cabin glass -->
+  <path d="M214 210l37-36c8-8 19-12 31-12h78c14 0 27 5 37 15l31 33H214Z" fill="#eff6ff"/>
+  <path d="M320 162v48" stroke="#93c5fd" stroke-width="3"/>
+
+  <!-- Headlight & taillight accents -->
+  <rect x="498" y="232" width="22" height="8" rx="4" fill="#93c5fd"/>
+  <rect x="124" y="234" width="14" height="7" rx="3.5" fill="#bfdbfe"/>
+
+  <!-- Wheels -->
+  <circle cx="195" cy="280" r="30" fill="#0f172a"/>
+  <circle cx="195" cy="280" r="18" fill="#e2e8f0"/>
+  <circle cx="195" cy="280" r="8" fill="#1d4ed8"/>
+
+  <circle cx="455" cy="280" r="30" fill="#0f172a"/>
+  <circle cx="455" cy="280" r="18" fill="#e2e8f0"/>
+  <circle cx="455" cy="280" r="8" fill="#1d4ed8"/>
+
+  <!-- Diagnostic telemetry card top-left -->
+  <rect x="36" y="34" width="166" height="64" rx="12" fill="#ffffff" stroke="#dbeafe" stroke-width="1.5"/>
+  <circle cx="62" cy="66" r="14" fill="#eff6ff"/>
+  <path d="M64 57l-6 10h5l-1 8 7-10h-5l0-8Z" fill="#2563eb"/>
+  <rect x="86" y="54" width="84" height="8" rx="4" fill="#0f172a" fill-opacity="0.85"/>
+  <rect x="86" y="70" width="58" height="6" rx="3" fill="#94a3b8"/>
+
+  <!-- Diagnostic telemetry card top-right -->
+  <rect x="438" y="34" width="166" height="64" rx="12" fill="#ffffff" stroke="#dbeafe" stroke-width="1.5"/>
+  <path d="M460 72l14-14 10 9 18-19" stroke="#2563eb" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="502" cy="48" r="4" fill="#2563eb"/>
+  <rect x="518" y="54" width="66" height="8" rx="4" fill="#0f172a" fill-opacity="0.85"/>
+  <rect x="518" y="70" width="44" height="6" rx="3" fill="#94a3b8"/>
+</svg>

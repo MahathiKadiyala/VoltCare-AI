@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 270" fill="none" role="img" aria-labelledby="tyre-title">
+  <title id="tyre-title">Tyre inspection illustration</title>
+  <rect width="480" height="270" rx="14" fill="#f8fafc"/>
+  <g stroke="#e2e8f0" stroke-width="1">
+    <path d="M0 68H480M0 135H480M0 202H480"/>
+    <path d="M120 0V270M240 0V270M360 0V270"/>
+  </g>
+  <circle cx="240" cy="135" r="86" fill="#0f2442"/>
+  <circle cx="240" cy="135" r="68" fill="#1e293b" stroke="#475569" stroke-width="3" stroke-dasharray="10 6"/>
+  <circle cx="240" cy="135" r="50" fill="#ffffff"/>
+  <circle cx="240" cy="135" r="18" fill="#1d4ed8"/>
+  <circle cx="240" cy="135" r="7" fill="#ffffff"/>
+  <path d="M240 85v32M240 153v32M190 135h32M258 135h32" stroke="#cbd5e1" stroke-width="5" stroke-linecap="round"/>
+</svg>

@@ -1,0 +1,15 @@
+langchain
+langchain-groq
+langgraph
+langgraph-checkpoint-postgres>=3.2.1,<4.0
+python-dotenv
+pydantic
+typing-extensions
+streamlit
+SQLAlchemy>=2.0,<3.0
+alembic>=1.13,<2.0
+psycopg[binary,pool]>=3.2,<4.0
+fastapi>=0.115,<1.0
+uvicorn[standard]>=0.30,<1.0
+argon2-cffi>=23.1,<26.0
+httpx>=0.27,<1.0

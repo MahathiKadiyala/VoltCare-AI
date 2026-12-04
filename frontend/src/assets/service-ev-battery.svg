@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 270" fill="none" role="img" aria-labelledby="ev-battery-title">
+  <title id="ev-battery-title">EV battery maintenance illustration</title>
+  <rect width="480" height="270" rx="14" fill="#eff6ff"/>
+  <g stroke="#dbeafe" stroke-width="1">
+    <path d="M0 68H480M0 135H480M0 202H480"/>
+    <path d="M120 0V270M240 0V270M360 0V270"/>
+  </g>
+  <rect x="110" y="72" width="260" height="128" rx="16" fill="#ffffff" stroke="#93c5fd" stroke-width="2"/>
+  <rect x="140" y="56" width="44" height="16" rx="5" fill="#1d4ed8"/>
+  <rect x="296" y="56" width="44" height="16" rx="5" fill="#1d4ed8"/>
+  <rect x="132" y="96" width="46" height="80" rx="8" fill="#dbeafe"/>
+  <rect x="190" y="96" width="46" height="80" rx="8" fill="#bfdbfe"/>
+  <rect x="248" y="96" width="46" height="80" rx="8" fill="#93c5fd"/>
+  <rect x="306" y="96" width="46" height="80" rx="8" fill="#eff6ff" stroke="#60a5fa" stroke-width="2" stroke-dasharray="5 4"/>
+  <circle cx="240" cy="136" r="32" fill="#1d4ed8"/>
+  <path d="M244 118l-14 20h10l-2 16 14-21h-10l2-15Z" fill="#ffffff"/>
+</svg>

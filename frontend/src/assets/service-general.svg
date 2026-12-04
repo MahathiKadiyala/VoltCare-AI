@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 270" fill="none" role="img" aria-labelledby="general-title">
+  <title id="general-title">General vehicle servicing illustration</title>
+  <rect width="480" height="270" rx="14" fill="#eff6ff"/>
+  <g stroke="#dbeafe" stroke-width="1">
+    <path d="M0 68H480M0 135H480M0 202H480"/>
+    <path d="M120 0V270M240 0V270M360 0V270"/>
+  </g>
+  <rect x="130" y="54" width="220" height="162" rx="16" fill="#ffffff" stroke="#bfdbfe" stroke-width="2"/>
+  <rect x="160" y="84" width="160" height="14" rx="7" fill="#dbeafe"/>
+  <rect x="160" y="114" width="120" height="10" rx="5" fill="#cbd5e1"/>
+  <rect x="160" y="138" width="140" height="10" rx="5" fill="#cbd5e1"/>
+  <circle cx="316" cy="176" r="24" fill="#1d4ed8"/>
+  <path d="M306 176l7 7 13-14" stroke="#ffffff" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

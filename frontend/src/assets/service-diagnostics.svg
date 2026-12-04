@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 270" fill="none" role="img" aria-labelledby="diag-title">
+  <title id="diag-title">Vehicle diagnostics illustration</title>
+  <rect width="480" height="270" rx="14" fill="#f4f7fb"/>
+  <g stroke="#dbeafe" stroke-width="1">
+    <path d="M0 68H480M0 135H480M0 202H480"/>
+    <path d="M120 0V270M240 0V270M360 0V270"/>
+  </g>
+  <rect x="115" y="64" width="250" height="142" rx="16" fill="#ffffff" stroke="#93c5fd" stroke-width="2"/>
+  <path d="M148 156l36-34 28 24 38-46 28 28 34-26" stroke="#1d4ed8" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="250" cy="100" r="6" fill="#1d4ed8"/>
+  <circle cx="312" cy="102" r="6" fill="#0f2442"/>
+</svg>

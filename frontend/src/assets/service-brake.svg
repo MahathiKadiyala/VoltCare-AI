@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 270" fill="none" role="img" aria-labelledby="brake-title">
+  <title id="brake-title">Brake inspection illustration</title>
+  <rect width="480" height="270" rx="14" fill="#f1f5f9"/>
+  <g stroke="#e2e8f0" stroke-width="1">
+    <path d="M0 68H480M0 135H480M0 202H480"/>
+    <path d="M120 0V270M240 0V270M360 0V270"/>
+  </g>
+  <circle cx="240" cy="135" r="84" fill="#ffffff" stroke="#cbd5e1" stroke-width="2"/>
+  <circle cx="240" cy="135" r="64" fill="#f8fafc" stroke="#94a3b8" stroke-width="2" stroke-dasharray="7 7"/>
+  <circle cx="240" cy="135" r="28" fill="#0f2442"/>
+  <circle cx="240" cy="135" r="12" fill="#ffffff"/>
+  <path d="M298 74a84 84 0 0 1 26 61h-28V74h2Z" fill="#1d4ed8"/>
+  <circle cx="240" cy="88" r="4" fill="#475569"/>
+  <circle cx="240" cy="182" r="4" fill="#475569"/>
+  <circle cx="193" cy="135" r="4" fill="#475569"/>
+  <circle cx="287" cy="135" r="4" fill="#475569"/>
+</svg>

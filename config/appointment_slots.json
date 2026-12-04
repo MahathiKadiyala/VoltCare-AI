@@ -1,0 +1,23 @@
+{
+  "availability_notice": "These are sample local demonstration slots only. Replace with confirmed business schedule data before customer use.",
+  "slots": [
+    {
+      "slot_id": "DEMO-2026-12-05-0900",
+      "starts_at": "2026-12-05T09:00:00+05:30",
+      "status": "available",
+      "is_sample": true
+    },
+    {
+      "slot_id": "DEMO-2026-12-05-1100",
+      "starts_at": "2026-12-05T11:00:00+05:30",
+      "status": "available",
+      "is_sample": true
+    },
+    {
+      "slot_id": "DEMO-2026-12-06-1000",
+      "starts_at": "2026-12-06T10:00:00+05:30",
+      "status": "available",
+      "is_sample": true
+    }
+  ]
+}

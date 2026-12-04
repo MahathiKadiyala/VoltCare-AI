@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 270" fill="none" role="img" aria-labelledby="conv-service-title">
+  <title id="conv-service-title">Conventional vehicle inspection and mechanical care</title>
+  <rect width="480" height="270" rx="14" fill="#f1f5f9"/>
+  <g stroke="#e2e8f0" stroke-width="1">
+    <path d="M0 68H480M0 135H480M0 202H480"/>
+    <path d="M120 0V270M240 0V270M360 0V270"/>
+  </g>
+  <circle cx="240" cy="135" r="88" fill="#ffffff" stroke="#cbd5e1" stroke-width="2"/>
+  <circle cx="240" cy="135" r="68" fill="#f8fafc" stroke="#94a3b8" stroke-width="2" stroke-dasharray="8 8"/>
+  <circle cx="240" cy="135" r="34" fill="#1e40af"/>
+  <circle cx="240" cy="135" r="14" fill="#ffffff"/>
+  <path d="M302 74a88 88 0 0 1 26 61h-26V74Z" fill="#2563eb"/>
+  <circle cx="240" cy="88" r="4" fill="#64748b"/>
+  <circle cx="240" cy="182" r="4" fill="#64748b"/>
+  <circle cx="193" cy="135" r="4" fill="#64748b"/>
+  <circle cx="287" cy="135" r="4" fill="#64748b"/>
+</svg>

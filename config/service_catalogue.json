@@ -1,0 +1,59 @@
+{
+  "pricing_notice": "All listed prices are sample estimates for local demonstration only, not verified business quotations.",
+  "services": [
+    {
+      "service_id": "CONV-GEN",
+      "service_name": "General servicing",
+      "vehicle_category": "conventional",
+      "description": "Routine inspection and maintenance for petrol or diesel vehicles.",
+      "estimated_price": 1500,
+      "availability_status": "available",
+      "is_sample": true
+    },
+    {
+      "service_id": "CONV-TYRE",
+      "service_name": "Tyre check",
+      "vehicle_category": "conventional",
+      "description": "Basic tyre condition and pressure inspection.",
+      "estimated_price": 300,
+      "availability_status": "available",
+      "is_sample": true
+    },
+    {
+      "service_id": "CONV-BRAKE",
+      "service_name": "Brake inspection",
+      "vehicle_category": "conventional",
+      "description": "Basic brake system inspection.",
+      "estimated_price": 500,
+      "availability_status": "available",
+      "is_sample": true
+    },
+    {
+      "service_id": "EV-GEN",
+      "service_name": "General servicing",
+      "vehicle_category": "electric",
+      "description": "Routine EV inspection and maintenance.",
+      "estimated_price": 1500,
+      "availability_status": "available",
+      "is_sample": true
+    },
+    {
+      "service_id": "EV-BATTERY",
+      "service_name": "Battery check",
+      "vehicle_category": "electric",
+      "description": "Basic EV battery health check.",
+      "estimated_price": 800,
+      "availability_status": "available",
+      "is_sample": true
+    },
+    {
+      "service_id": "EV-TYRE",
+      "service_name": "Tyre check",
+      "vehicle_category": "electric",
+      "description": "Basic tyre condition and pressure inspection.",
+      "estimated_price": 300,
+      "availability_status": "available",
+      "is_sample": true
+    }
+  ]
+}
