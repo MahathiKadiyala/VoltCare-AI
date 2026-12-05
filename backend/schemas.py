@@ -2,7 +2,7 @@ from __future__ import annotations
 
 import re
 from datetime import datetime, timezone
-from typing import Literal
+from typing import Any, Literal
 from uuid import UUID
 
 from pydantic import BaseModel, ConfigDict, Field, field_validator, model_validator
@@ -510,4 +510,27 @@ class SlotCreatedResponse(BaseModel):
     ends_at: datetime
     is_enabled: bool
     is_sample: bool
+
+
+class OwnerAssistantRequest(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+
+    message: str = Field(min_length=1, max_length=2000)
+
+
+class OwnerAssistantActionProposal(BaseModel):
+    action_type: str
+    target_id: str
+    label: str
+    summary: str
+    endpoint: str
+    method: Literal["POST", "PATCH"]
+    payload: dict[str, Any]
+
+
+class OwnerAssistantResponse(BaseModel):
+    reply: str
+    intent: str
+    proposed_action: OwnerAssistantActionProposal | None = None
+
 

@@ -13,8 +13,7 @@ export interface ChatEntry {
   proposalReference?: string | null
 }
 
-const statusLabels: Record<ChatStatus, string> = {
-  completed: 'Completed',
+const statusLabels: Partial<Record<ChatStatus, string>> = {
   needs_input: 'More information needed',
   awaiting_owner_approval: 'Awaiting owner approval',
   unavailable: 'Unavailable',

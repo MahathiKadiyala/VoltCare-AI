@@ -3,11 +3,9 @@ import {
   AlertCircle,
   ArrowRight,
   BatteryCharging,
-  CarFront,
   MessageSquare,
   Plus,
   RefreshCw,
-  ShieldCheck,
   Wrench,
   Zap,
 } from 'lucide-react'
@@ -27,11 +25,14 @@ import {
   type ConversationSession,
 } from './lib/conversationSession'
 import { OwnerApp } from './owner/OwnerApp'
-import serviceBrakeImg from './assets/service-brake.svg'
-import serviceDiagnosticsImg from './assets/service-diagnostics.svg'
-import serviceEvBatteryImg from './assets/service-ev-battery.svg'
-import serviceGeneralImg from './assets/service-general.svg'
-import serviceTyreImg from './assets/service-tyre.svg'
+import workshopBayImg from './assets/workshop-bay.jpg'
+import workshopMechanicImg from './assets/workshop-mechanic.jpg'
+import serviceBrakeImg from './assets/hero-mechanic.jpg'
+import serviceDiagnosticsImg from './assets/service-diagnostics.jpg'
+import serviceEvBatteryImg from './assets/service-ev-battery.jpg'
+import serviceGeneralImg from './assets/workshop-mechanic.jpg'
+import serviceTyreImg from './assets/service-tyre.jpg'
+import serviceAlignmentImg from './assets/service-alignment.jpg'
 import './App.css'
 
 function serviceCardImage(service: PublicService): string {
@@ -39,6 +40,7 @@ function serviceCardImage(service: PublicService): string {
   if (haystack.includes('battery')) return serviceEvBatteryImg
   if (haystack.includes('brake')) return serviceBrakeImg
   if (haystack.includes('tyre') || haystack.includes('tire')) return serviceTyreImg
+  if (haystack.includes('align')) return serviceAlignmentImg
   if (haystack.includes('gen') || haystack.includes('servicing')) return serviceGeneralImg
   return serviceDiagnosticsImg
 }
@@ -322,81 +324,32 @@ function CustomerChatPage() {
       </header>
 
       <main id="main-content">
-        <section className="hero-section" id="home" aria-labelledby="hero-heading">
-          <div className="hero-copy">
+        <section className="hero-section hero-workshop" id="home" aria-labelledby="hero-heading">
+          <div className="hero-bg-layer hero-bg-one" style={{ backgroundImage: `url(${workshopBayImg})` }} aria-hidden="true" />
+          <div className="hero-bg-layer hero-bg-two" style={{ backgroundImage: `url(${workshopMechanicImg})` }} aria-hidden="true" />
+          <div className="hero-overlay" aria-hidden="true" />
+          <div className="hero-copy hero-workshop-copy">
             <p className="eyebrow">
               <span className="eyebrow-dot" aria-hidden="true" />
               EV &amp; AUTOMOTIVE SERVICE CARE
             </p>
             <h1 id="hero-heading">
-              Better vehicle care starts with a <span>conversation.</span>
+              Professional Vehicle Care for Every Journey
             </h1>
             <p className="hero-description">
-              Ask about configured services, submit an enquiry or complaint, or
-              request a booking. The VoltCare AI agent guides you through every
-              detail required.
+              Reliable automotive and EV service support, enquiries and
+              appointment requests in one place.
             </p>
             <div className="hero-actions">
               <a className="button button-primary hero-cta" href="#assistant">
-                Chat with VoltCare AI agent
+                Chat with VoltCare AI
                 <ArrowRight size={18} aria-hidden="true" />
               </a>
-              <a className="button button-outline hero-secondary" href="#services">
-                Browse services
+              <a className="button button-outline hero-secondary hero-secondary-light" href="#services">
+                Browse Services
               </a>
             </div>
-            <div className="trust-note">
-              <span className="trust-icon" aria-hidden="true">
-                <ShieldCheck size={20} />
-              </span>
-              <span>
-                Your conversation is protected by a private, tab-scoped access token.
-              </span>
-            </div>
           </div>
-
-          <aside
-            className="journey-card"
-            id="how-it-works"
-            aria-label="How VoltCare AI agent helps"
-          >
-            <div className="journey-card-top">
-              <span className="journey-icon" aria-hidden="true">
-                <CarFront size={20} />
-              </span>
-              <span className="card-kicker">HERE TO HELP</span>
-            </div>
-            <h2>Get help with your vehicle</h2>
-            <p>
-              Ask about services, submit a request, or check a booking. The AI
-              agent will ask for any details needed.
-            </p>
-            <div className="journey-steps">
-              <div className="journey-step">
-                <span className="step-number">01</span>
-                <span>
-                  <strong>Choose a request</strong>
-                  <small>Services, enquiries, bookings or complaints</small>
-                </span>
-              </div>
-              <div className="step-line" aria-hidden="true" />
-              <div className="journey-step">
-                <span className="step-number">02</span>
-                <span>
-                  <strong>Share the details</strong>
-                  <small>Only what is needed for your request</small>
-                </span>
-              </div>
-              <div className="step-line" aria-hidden="true" />
-              <div className="journey-step">
-                <span className="step-number">03</span>
-                <span>
-                  <strong>Booking? Owner review.</strong>
-                  <small>A proposal is not a confirmed appointment</small>
-                </span>
-              </div>
-            </div>
-          </aside>
         </section>
 
         <section
@@ -504,15 +457,6 @@ function CustomerChatPage() {
                         <strong className="service-price">
                           {formatServiceEstimate(service.estimated_price_minor, service.currency)}
                         </strong>
-                        {service.is_sample ? (
-                          <span className="estimate-badge estimate-sample">
-                            Sample estimate
-                          </span>
-                        ) : (
-                          <span className="estimate-badge estimate-configured">
-                            Configured estimate
-                          </span>
-                        )}
                       </div>
 
                       <button
@@ -548,7 +492,6 @@ function CustomerChatPage() {
               <p className="eyebrow">YOUR VOLTCARE AI AGENT</p>
               <h2 id="ai-agent-heading">How can we help today?</h2>
             </div>
-            <span className="section-caption">No account needed</span>
           </div>
 
           <section className="chat-panel" aria-label="Customer AI agent chat">
@@ -735,7 +678,7 @@ function CustomerChatPage() {
         <div className="footer-links">
           <a href="#services">Services</a>
           <a href="#assistant">AI agent</a>
-          <a href="/owner">Owner portal</a>
+          <a href="/owner">Owner login</a>
         </div>
       </footer>
     </div>

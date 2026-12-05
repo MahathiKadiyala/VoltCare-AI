@@ -374,4 +374,28 @@ export const ownerApi = {
   createSlot: (slot: SlotInput) => mutate<SlotCreated>('/api/owner/slots', 'POST', slot),
   setSlotEnabled: (id: string, isEnabled: boolean) =>
     mutate<StatusChange>(`/api/owner/slots/${id}`, 'PATCH', { is_enabled: isEnabled }),
+  askAssistant: (message: string) =>
+    mutate<OwnerAssistantResponse>('/api/owner/assistant', 'POST', { message }),
+  executeAssistantAction: (action: OwnerAssistantActionProposal) =>
+    mutate<Record<string, unknown>>(action.endpoint, action.method, action.payload),
+  createEnquiry: (payload: Record<string, unknown>) =>
+    mutate<{ reference: string; status: string; message: string }>('/api/owner/enquiries', 'POST', payload),
+  createComplaint: (payload: Record<string, unknown>) =>
+    mutate<{ reference: string; status: string; message: string }>('/api/owner/complaints', 'POST', payload),
+}
+
+export interface OwnerAssistantActionProposal {
+  action_type: string
+  target_id: string
+  label: string
+  summary: string
+  endpoint: string
+  method: 'POST' | 'PATCH'
+  payload: Record<string, unknown>
+}
+
+export interface OwnerAssistantResponse {
+  reply: string
+  intent: string
+  proposed_action: OwnerAssistantActionProposal | null
 }

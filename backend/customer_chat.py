@@ -641,6 +641,53 @@ def _merge_draft(
     return draft, sensitive
 
 
+_GREETING_PATTERN = re.compile(
+    r"^\s*(?:(?:hello|hi|hey)(?:\s+(?:hello|hi|hey))*|"
+    r"good\s+(?:morning|afternoon|evening)|"
+    r"how\s+are\s+you\??|who\s+are\s+you\??|"
+    r"ok(?:ay)?|bye|goodbye|"
+    r"thanks(?:\s+a\s+lot)?|thank\s+you(?:\s+very\s+much)?)"
+    r"[!.,\s]*$",
+    re.IGNORECASE,
+)
+
+
+def _greeting_reply(message: str) -> str | None:
+    if not _GREETING_PATTERN.match(message):
+        return None
+    lowered = message.casefold()
+    if "thank" in lowered:
+        return (
+            "You're welcome! I'm VoltCare AI, your vehicle service assistant. "
+            "Feel free to ask about vehicle services, maintenance, enquiries, "
+            "appointments, or complaints anytime."
+        )
+    if "bye" in lowered:
+        return (
+            "Goodbye! Feel free to return anytime if you need help with "
+            "vehicle services, enquiries, appointments, or complaints."
+        )
+    if re.search(r"\b(?:ok|okay)\b", lowered):
+        return (
+            "Got it! Let me know if you'd like to explore vehicle services, "
+            "submit an enquiry, request an appointment, or raise a complaint."
+        )
+    return (
+        "Hello! I'm VoltCare AI, your vehicle service assistant. "
+        "I can help you explore vehicle services, ask maintenance questions, "
+        "submit enquiries, request appointments, or raise complaints. "
+        "How can I help you today?"
+    )
+
+
+_OUT_OF_SCOPE_PATTERN = re.compile(
+    r"\b(?:capital of|cricket|weather|poem|joke|python program|"
+    r"machine learning|prime minister|recommend a movie|stock market|"
+    r"technology news|college assignment|mathematics problem)\b",
+    re.IGNORECASE,
+)
+
+
 def _requested_intent(
     message: str,
     context: CustomerChatContext | None,
@@ -652,12 +699,25 @@ def _requested_intent(
         return context.requested_intent
     lowered = message.casefold()
     if re.search(
+        r"\b(home service|doorstep|pickup|pick up|drop off|working hours|opening hours|"
+        r"roadside assistance|emergency service|payment methods|discounts?)\b",
+        lowered,
+    ):
+        return "faq"
+    if re.search(
+        r"\b(what is the use of this website|what is voltcare|what can i do here|"
+        r"how does this website help|how can you help|can you help me|"
+        r"purpose of this (?:application|website)|i need help with my (?:car|vehicle))\b",
+        lowered,
+    ):
+        return "faq"
+    if re.search(
         r"^(?:where|when|how|what)\b.*\b(service cent(?:re|er)|working hours|"
         r"opening hours|contact|handle|policy|confirmations?)\b",
         lowered,
     ):
         return "faq"
-    if re.search(r"\b(explain|what|which|list|tell me about)\b.*\bservices?\b", lowered):
+    if re.search(r"\b(explain|what|which|list|tell me about|included in)\b.*\b(services?|servicing|inspection|check)\b", lowered):
         return "service"
     if re.search(r"^(?:how much|what is the (?:price|cost))\b", lowered):
         return "service"
@@ -665,7 +725,7 @@ def _requested_intent(
         return "booking"
     if re.search(
         r"\b(enquiry|enquire|contact me|follow up|not charging|charging (?:slow|slowly|fast|fastly)|"
-        r"battery (?:issue|problem|drain)|won'?t start|overheating|strange noise|"
+        r"batt(?:a|e)ry (?:issue|problem|drain)|won'?t start|overheating|strange noise|"
         r"making a .* noise|needs? (?:an? )?inspection|help repairing|"
         r"repairing my (?:car|vehicle)|inspect my (?:car|vehicle))\b",
         lowered,
@@ -679,7 +739,7 @@ def _requested_intent(
         return _WORKFLOW_INTENTS[workflow]
     if re.search(
         r"\b(complaint|complain|unhappy|dissatisfied|disappointed|"
-        r"report a problem|not repaired|poor service|unresolved issue|escalate)\b",
+        r"report a(?:n)? (?:problem|issue)|not repaired|poor service|unresolved issue|escalate)\b",
         lowered,
     ):
         return "complaint"
@@ -689,7 +749,7 @@ def _requested_intent(
         return "booking"
     if re.search(
         r"\b(enquiry|enquire|contact me|follow up|not charging|charging (?:slow|slowly|fast|fastly)|"
-        r"battery (?:issue|problem|drain)|won'?t start|overheating|strange noise|"
+        r"batt(?:a|e)ry (?:issue|problem|drain)|won'?t start|overheating|strange noise|"
         r"making a .* noise|needs? (?:an? )?inspection|help repairing|"
         r"repairing my (?:car|vehicle)|inspect my (?:car|vehicle))\b",
         lowered,
@@ -766,6 +826,27 @@ def prepare_customer_turn(
     previous_reference: str | None = None,
 ) -> PreparedCustomerTurn:
     draft, sensitive = _merge_draft(message, context, previous_draft, tools)
+    if context is None or context.requested_intent is None:
+        greeting_reply = _greeting_reply(message)
+        if greeting_reply is not None:
+            return PreparedCustomerTurn(
+                {
+                    "conversation_id": str(conversation_id),
+                    "message": message,
+                },
+                draft,
+                greeting_reply,
+            )
+        if _OUT_OF_SCOPE_PATTERN.search(message):
+            return PreparedCustomerTurn(
+                {
+                    "conversation_id": str(conversation_id),
+                    "message": message,
+                },
+                draft,
+                "I can only help with VoltCare AI vehicle services, enquiries, "
+                "appointment requests, and complaints. How can I assist with your vehicle?",
+            )
     service_code = draft.get("service_code")
     intent = _requested_intent(
         message,

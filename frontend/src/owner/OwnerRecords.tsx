@@ -1,4 +1,4 @@
-import { useCallback, useState } from 'react'
+import { useCallback, useState, type FormEvent } from 'react'
 import { CalendarClock, Check, CheckCircle2, RefreshCw, X } from 'lucide-react'
 import {
   ownerApi,
@@ -107,7 +107,90 @@ export function EnquiriesSection({ onUnauthorized }: { onUnauthorized: () => voi
         </OwnerRecordCard>
       ))}
       {dialog && <ConfirmationDialog request={dialog} onClose={() => setDialog(null)} />}
+      <ManualEnquiryForm onCreated={() => void load()} />
     </>
+  )
+}
+
+function ManualEnquiryForm({ onCreated }: { onCreated: () => void }) {
+  const [open, setOpen] = useState(false)
+  const [customerName, setCustomerName] = useState('')
+  const [contactNumber, setContactNumber] = useState('')
+  const [vehicleCategory, setVehicleCategory] = useState<'electric' | 'conventional'>('electric')
+  const [make, setMake] = useState('')
+  const [model, setModel] = useState('')
+  const [fuelType, setFuelType] = useState<'petrol' | 'diesel'>('petrol')
+  const [issueDescription, setIssueDescription] = useState('')
+  const [busy, setBusy] = useState(false)
+  const [feedback, setFeedback] = useState<{ kind: 'success' | 'error'; text: string } | null>(null)
+
+  async function handleSubmit(event: FormEvent) {
+    event.preventDefault()
+    if (busy) return
+    if (!customerName.trim() || !/^\d{10}$/.test(contactNumber.trim()) || !make.trim() || !model.trim() || !issueDescription.trim()) {
+      setFeedback({ kind: 'error', text: 'Enter name, 10-digit phone, vehicle make, model, and issue description.' })
+      return
+    }
+    setBusy(true)
+    setFeedback(null)
+    try {
+      const res = await ownerApi.createEnquiry({
+        customer_name: customerName.trim(),
+        contact_number: contactNumber.trim(),
+        vehicle_category: vehicleCategory,
+        make: make.trim(),
+        model: model.trim(),
+        ...(vehicleCategory === 'conventional' ? { fuel_type: fuelType } : {}),
+        issue_description: issueDescription.trim(),
+      })
+      setFeedback({ kind: 'success', text: `Enquiry ${res.reference} created.` })
+      setCustomerName('')
+      setContactNumber('')
+      setMake('')
+      setModel('')
+      setIssueDescription('')
+      setOpen(false)
+      onCreated()
+    } catch (err) {
+      setFeedback({ kind: 'error', text: err instanceof Error ? err.message : 'Unable to create enquiry.' })
+    } finally {
+      setBusy(false)
+    }
+  }
+
+  return (
+    <div className="owner-manual-create">
+      <button type="button" className="owner-btn-secondary" onClick={() => setOpen((v) => !v)}>
+        {open ? 'Hide new enquiry form' : '+ New enquiry'}
+      </button>
+      {feedback && (
+        <p className={`owner-form-feedback owner-form-feedback-${feedback.kind}`} role="status">
+          {feedback.text}
+        </p>
+      )}
+      {open && (
+        <form className="owner-manual-form" onSubmit={handleSubmit}>
+          <input value={customerName} onChange={(e) => setCustomerName(e.target.value)} placeholder="Customer name" aria-label="Customer name" required />
+          <input value={contactNumber} onChange={(e) => setContactNumber(e.target.value)} placeholder="10-digit phone" aria-label="10-digit phone" required />
+          <select value={vehicleCategory} onChange={(e) => setVehicleCategory(e.target.value as 'electric' | 'conventional')} aria-label="Vehicle category">
+            <option value="electric">Electric</option>
+            <option value="conventional">Conventional</option>
+          </select>
+          {vehicleCategory === 'conventional' && (
+            <select value={fuelType} onChange={(e) => setFuelType(e.target.value as 'petrol' | 'diesel')} aria-label="Fuel type">
+              <option value="petrol">Petrol</option>
+              <option value="diesel">Diesel</option>
+            </select>
+          )}
+          <input value={make} onChange={(e) => setMake(e.target.value)} placeholder="Vehicle make" aria-label="Vehicle make" required />
+          <input value={model} onChange={(e) => setModel(e.target.value)} placeholder="Vehicle model" aria-label="Vehicle model" required />
+          <textarea value={issueDescription} onChange={(e) => setIssueDescription(e.target.value)} placeholder="Issue description" aria-label="Issue description" required />
+          <button type="submit" className="owner-btn-primary" disabled={busy}>
+            {busy ? 'Saving...' : 'Save enquiry'}
+          </button>
+        </form>
+      )}
+    </div>
   )
 }
 
@@ -507,7 +590,83 @@ export function ComplaintsSection({ onUnauthorized }: { onUnauthorized: () => vo
         </OwnerRecordCard>
       ))}
       {dialog && <ConfirmationDialog request={dialog} onClose={() => setDialog(null)} />}
+      <ManualComplaintForm onCreated={() => void load()} />
     </>
+  )
+}
+
+function ManualComplaintForm({ onCreated }: { onCreated: () => void }) {
+  const [open, setOpen] = useState(false)
+  const [customerName, setCustomerName] = useState('')
+  const [contactNumber, setContactNumber] = useState('')
+  const [vehicleCategory, setVehicleCategory] = useState<'electric' | 'conventional'>('electric')
+  const [complaintCategory, setComplaintCategory] = useState('service_quality')
+  const [description, setDescription] = useState('')
+  const [busy, setBusy] = useState(false)
+  const [feedback, setFeedback] = useState<{ kind: 'success' | 'error'; text: string } | null>(null)
+
+  async function handleSubmit(event: FormEvent) {
+    event.preventDefault()
+    if (busy) return
+    if (!customerName.trim() || !/^\d{10}$/.test(contactNumber.trim()) || !description.trim()) {
+      setFeedback({ kind: 'error', text: 'Enter name, 10-digit phone, and complaint description.' })
+      return
+    }
+    setBusy(true)
+    setFeedback(null)
+    try {
+      const res = await ownerApi.createComplaint({
+        customer_name: customerName.trim(),
+        contact_number: contactNumber.trim(),
+        vehicle_category: vehicleCategory,
+        complaint_category: complaintCategory,
+        description: description.trim(),
+      })
+      setFeedback({ kind: 'success', text: `Complaint ${res.reference} registered.` })
+      setCustomerName('')
+      setContactNumber('')
+      setDescription('')
+      setOpen(false)
+      onCreated()
+    } catch (err) {
+      setFeedback({ kind: 'error', text: err instanceof Error ? err.message : 'Unable to register complaint.' })
+    } finally {
+      setBusy(false)
+    }
+  }
+
+  return (
+    <div className="owner-manual-create">
+      <button type="button" className="owner-btn-secondary" onClick={() => setOpen((v) => !v)}>
+        {open ? 'Hide new complaint form' : '+ New complaint'}
+      </button>
+      {feedback && (
+        <p className={`owner-form-feedback owner-form-feedback-${feedback.kind}`} role="status">
+          {feedback.text}
+        </p>
+      )}
+      {open && (
+        <form className="owner-manual-form" onSubmit={handleSubmit}>
+          <input value={customerName} onChange={(e) => setCustomerName(e.target.value)} placeholder="Customer name" aria-label="Customer name" required />
+          <input value={contactNumber} onChange={(e) => setContactNumber(e.target.value)} placeholder="10-digit phone" aria-label="10-digit phone" required />
+          <select value={vehicleCategory} onChange={(e) => setVehicleCategory(e.target.value as 'electric' | 'conventional')} aria-label="Vehicle category">
+            <option value="electric">Electric</option>
+            <option value="conventional">Conventional</option>
+          </select>
+          <select value={complaintCategory} onChange={(e) => setComplaintCategory(e.target.value)} aria-label="Complaint category">
+            <option value="service_quality">Service quality</option>
+            <option value="billing">Billing</option>
+            <option value="delay">Delay</option>
+            <option value="staff_behavior">Staff behavior</option>
+            <option value="other">Other</option>
+          </select>
+          <textarea value={description} onChange={(e) => setDescription(e.target.value)} placeholder="Complaint description" aria-label="Complaint description" required />
+          <button type="submit" className="owner-btn-primary" disabled={busy}>
+            {busy ? 'Saving...' : 'Save complaint'}
+          </button>
+        </form>
+      )}
+    </div>
   )
 }
 

@@ -907,3 +907,165 @@
     animation: none;
   }
 }
+
+
+/* Stage 13: Mechanic Hero Photo, Orange Primary Accent & Compact 3-Column Services */
+.hero-media {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.hero-photo {
+  width: 100%;
+  max-height: 400px;
+  object-fit: cover;
+  border-radius: 16px;
+  border: 1px solid var(--color-border);
+  box-shadow: 0 18px 36px rgba(23, 46, 77, 0.12);
+}
+
+.button-primary,
+.hero-cta {
+  background: var(--color-orange, #e8793e);
+  border-color: var(--color-orange, #e8793e);
+  color: #ffffff;
+}
+
+.button-primary:hover,
+.hero-cta:hover {
+  background: var(--color-orange-hover, #d4652b);
+  border-color: var(--color-orange-hover, #d4652b);
+}
+
+.filter-chip.is-active,
+.filter-tab.is-active {
+  background: var(--color-orange, #e8793e);
+  border-color: var(--color-orange, #e8793e);
+  color: #ffffff;
+}
+
+.services-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 20px;
+}
+
+@media (max-width: 1024px) {
+  .services-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 640px) {
+  .services-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+
+/* Stage 13: Two-Scene Workshop Hero with Subtle Crossfade */
+.hero-workshop {
+  position: relative;
+  overflow: hidden;
+  border-radius: 18px;
+  min-height: 590px;
+  display: flex;
+  align-items: center;
+  padding: 56px 44px;
+  margin-bottom: 28px;
+}
+
+.hero-bg-layer {
+  position: absolute;
+  inset: 0;
+  background-size: cover;
+  background-position: center;
+  z-index: 0;
+  animation: heroZoom 14s ease-in-out infinite alternate;
+}
+
+.hero-bg-two {
+  animation: heroCrossfade 12s ease-in-out infinite, heroZoom 14s ease-in-out infinite alternate;
+}
+
+@keyframes heroZoom {
+  0% { transform: scale(1); }
+  100% { transform: scale(1.04); }
+}
+
+@keyframes heroCrossfade {
+  0%, 40% { opacity: 0; }
+  50%, 90% { opacity: 1; }
+  100% { opacity: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-bg-layer,
+  .hero-bg-two {
+    animation: none;
+    transform: none;
+  }
+  .hero-bg-two {
+    opacity: 0;
+  }
+}
+
+.hero-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, rgba(23, 46, 77, 0.78) 0%, rgba(23, 46, 77, 0.45) 52%, rgba(23, 46, 77, 0.12) 100%);
+  z-index: 1;
+}
+
+.hero-workshop-copy {
+  position: relative;
+  z-index: 2;
+  max-width: 580px;
+  color: #ffffff;
+}
+
+.hero-workshop-copy h1 {
+  color: #ffffff;
+  text-shadow: 0 2px 10px rgba(10, 22, 40, 0.45);
+}
+
+.hero-workshop-copy .hero-description {
+  color: rgba(255, 255, 255, 0.94);
+  text-shadow: 0 1px 6px rgba(10, 22, 40, 0.4);
+}
+
+.hero-workshop-copy .eyebrow {
+  color: #fde8dc;
+}
+
+.hero-secondary-light {
+  background: rgba(255, 255, 255, 0.14);
+  border-color: rgba(255, 255, 255, 0.7);
+  color: #ffffff;
+}
+
+.hero-secondary-light:hover {
+  background: rgba(255, 255, 255, 0.24);
+}
+
+.service-card-media {
+  height: 160px;
+  overflow: hidden;
+  border-radius: 12px 12px 0 0;
+}
+
+.service-card-media img {
+  width: 100%;
+  height: 100%;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  display: block;
+}
+
+.followup-suggestions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 10px;
+}

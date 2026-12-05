@@ -59,12 +59,14 @@ def handle_service(
                 else "configured estimate"
             )
             listings.append(
-                f"{service.name} ({service.service_code}, {service.vehicle_category}): "
+                f"{service.name} ({service.service_code}) — {service.vehicle_category.capitalize()} vehicle · "
                 f"{service.description} Price: {service.currency} {amount:,.2f} "
                 f"({price_label})."
             )
         return {
-            "agent_response": "Configured active services: " + " ".join(listings),
+            "agent_response": "Configured active services:\n" + "\n".join(
+                f"- {item}" for item in listings
+            ),
             "execution_status": "completed",
         }
 

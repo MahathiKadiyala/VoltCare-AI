@@ -704,6 +704,160 @@ class CustomerChatIntakeTests(unittest.TestCase):
         self.assertEqual(turn.request.get("requested_intent"), "enquiry")
         self.assertNotIn("timezone", (turn.intake_response or "").casefold())
 
+    def test_greetings_introduce_voltcare_without_collecting_details(self) -> None:
+        for greeting in (
+            "hello",
+            "hi",
+            "hello hello",
+            "hey",
+            "good morning",
+            "good evening",
+            "thanks",
+            "thank you",
+        ):
+            turn = prepare_customer_turn(
+                conversation_id=self.conversation_id,
+                message=greeting,
+                context=None,
+                previous_draft={},
+                tools=self.tools,
+            )
+            self.assertIsNone(turn.request.get("requested_intent"))
+            self.assertIsNotNone(turn.intake_response)
+            self.assertIn("VoltCare AI", turn.intake_response or "")
+            self.assertNotIn("10-digit", turn.intake_response or "")
+
+    def test_website_purpose_and_general_help_route_to_faq(self) -> None:
+        from specialists.faq_knowledge import answer_configured_faq
+
+        for question in (
+            "What is the use of this website?",
+            "What is VoltCare AI?",
+            "What can I do here?",
+            "How does this website help me?",
+            "How can you help me?",
+            "What is the purpose of this application?",
+            "Can you help me?",
+            "I need help with my car.",
+        ):
+            turn = prepare_customer_turn(
+                conversation_id=self.conversation_id,
+                message=question,
+                context=None,
+                previous_draft={},
+                tools=self.tools,
+            )
+            self.assertEqual(turn.request.get("requested_intent"), "faq", question)
+            faq_reply = answer_configured_faq(question, self.tools.list_configured_services())
+            self.assertIn("VoltCare AI is an AI-powered vehicle service assistance platform", faq_reply)
+            self.assertIn("owner approval", faq_reply)
+
+    def test_unconfigured_home_service_and_hours_route_to_faq_unavailable(self) -> None:
+        from specialists.faq_knowledge import answer_configured_faq
+
+        for question in (
+            "I want to know your working hours.",
+            "Do you provide home service?",
+        ):
+            turn = prepare_customer_turn(
+                conversation_id=self.conversation_id,
+                message=question,
+                context=None,
+                previous_draft={},
+                tools=self.tools,
+            )
+            self.assertEqual(turn.request.get("requested_intent"), "faq", question)
+            faq_reply = answer_configured_faq(question, self.tools.list_configured_services())
+            self.assertIn("don't have verified information", faq_reply)
+
+    def test_service_response_formats_each_service_on_separate_bullet(self) -> None:
+        from uuid import uuid4
+        from backend.schemas import PublicServiceResponse
+        from specialists.service_agent import handle_service
+
+        sample_services = [
+            PublicServiceResponse(
+                id=uuid4(),
+                service_code="EV-BATTERY",
+                name="Battery check",
+                vehicle_category="electric",
+                description="Basic EV battery health check.",
+                estimated_price_minor=80000,
+                currency="INR",
+                is_sample=True,
+                active=True,
+                configuration_source="sample",
+            ),
+            PublicServiceResponse(
+                id=uuid4(),
+                service_code="CONV-BRAKE",
+                name="Brake inspection",
+                vehicle_category="conventional",
+                description="Basic brake system inspection.",
+                estimated_price_minor=50000,
+                currency="INR",
+                is_sample=True,
+                active=True,
+                configuration_source="sample",
+            ),
+        ]
+        tools_adapter = type(
+            "ToolsAdapter",
+            (),
+            {"list_configured_services": lambda _s, _q=None: sample_services},
+        )()
+        result = handle_service("What services do you offer?", postgres_tools=tools_adapter)
+        self.assertEqual(result["execution_status"], "completed")
+        lines = result["agent_response"].splitlines()
+        self.assertGreaterEqual(len(lines), 3)
+        self.assertTrue(all(line.startswith("- ") for line in lines[1:]))
+        self.assertIn("sample estimate; not a verified quotation", lines[1])
+
+    def test_direct_complaints_route_to_complaint_without_requiring_service(self) -> None:
+        for msg in (
+            "I want to give a complaint.",
+            "I have a complaint.",
+            "I want to report an issue.",
+            "I am unhappy with your service.",
+            "I want to complain about my vehicle service.",
+        ):
+            turn = prepare_customer_turn(
+                conversation_id=self.conversation_id,
+                message=msg,
+                context=None,
+                previous_draft={},
+                tools=self.tools,
+            )
+            self.assertEqual(turn.request.get("requested_intent"), "complaint", msg)
+            self.assertNotIn("service_code", (turn.intake_response or ""))
+
+    def test_service_and_ev_service_questions_route_and_handle_empty_catalogue(self) -> None:
+        from specialists.service_agent import handle_service
+
+        for msg in (
+            "What services do you offer?",
+            "Show me your services.",
+            "What vehicle services are available?",
+            "Do you provide EV services?",
+        ):
+            turn = prepare_customer_turn(
+                conversation_id=self.conversation_id,
+                message=msg,
+                context=None,
+                previous_draft={},
+                tools=self.tools,
+            )
+            self.assertEqual(turn.request.get("requested_intent"), "service", msg)
+
+        empty_tools = type(
+            "EmptyTools",
+            (),
+            {"list_configured_services": lambda _s, _q=None: []},
+        )()
+        empty_result = handle_service("What services do you offer?", postgres_tools=empty_tools)
+        self.assertEqual(empty_result["execution_status"], "completed")
+        self.assertIn("No active services are configured", empty_result["agent_response"])
+
 
 if __name__ == "__main__":
     unittest.main()

@@ -12,3 +12,5 @@ All visual assets below are stored locally under `frontend/src/assets/` with no 
 | `src/assets/service-electric.svg` | Electric vehicle service illustration | Original SVG illustration created for VoltCare AI |
 | `src/assets/service-conventional.svg` | Conventional vehicle service illustration | Original SVG illustration created for VoltCare AI |
 | `public/voltcare.svg` | VoltCare AI brand mark favicon | Original project SVG asset |
+
+- `frontend/src/assets/hero-mechanic.jpg`: Generated workshop photograph of an automotive technician servicing a vehicle brake assembly (project asset, no external attribution required).

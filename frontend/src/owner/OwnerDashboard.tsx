@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useState, type MouseEvent as ReactMouseEvent } from 'react'
 import {
   Activity,
   ArrowLeft,
@@ -24,6 +24,7 @@ import {
   type ServiceRequest,
 } from '../api/owner'
 import { formatDate } from './formatters'
+import { OwnerAssistant } from './OwnerAssistant'
 import {
   AgentActivitySection,
   AppointmentsSection,
@@ -129,6 +130,41 @@ export function OwnerDashboard({
 }: OwnerDashboardProps) {
   const active = navigation.find((item) => item.path === path) ?? navigation[0]
   const [pendingCounts, setPendingCounts] = useState<DashboardCounts | null>(null)
+  const [assistantMode, setAssistantMode] = useState<'open' | 'minimized' | 'closed'>('open')
+  const [assistantWidth, setAssistantWidth] = useState(340)
+  const [isExpanded, setIsExpanded] = useState(false)
+
+  function handleResizeStart(event: ReactMouseEvent<HTMLDivElement>) {
+    event.preventDefault()
+    const startX = event.clientX
+    const startWidth = assistantWidth
+    document.body.style.userSelect = 'none'
+
+    function onMouseMove(moveEvent: MouseEvent) {
+      const nextWidth = Math.min(520, Math.max(300, startWidth + (startX - moveEvent.clientX)))
+      setAssistantWidth(nextWidth)
+      setIsExpanded(nextWidth >= 460)
+    }
+
+    function onMouseUp() {
+      document.body.style.userSelect = ''
+      window.removeEventListener('mousemove', onMouseMove)
+      window.removeEventListener('mouseup', onMouseUp)
+    }
+
+    window.addEventListener('mousemove', onMouseMove)
+    window.addEventListener('mouseup', onMouseUp)
+  }
+
+  function handleToggleExpand() {
+    if (isExpanded) {
+      setIsExpanded(false)
+      setAssistantWidth(340)
+    } else {
+      setIsExpanded(true)
+      setAssistantWidth(500)
+    }
+  }
   const [pendingItems, setPendingItems] = useState<PendingItem[]>([])
   const [notificationError, setNotificationError] = useState<string | null>(null)
   const [notificationRefresh, setNotificationRefresh] = useState(0)
@@ -272,7 +308,14 @@ function NavIcon({ itemKey }: { itemKey: (typeof navigation)[number]['key'] }) {
 }
 
   return (
-    <div className="owner-layout">
+    <div
+      className={`owner-layout${assistantMode === 'open' ? ' owner-layout-with-assistant' : ''}`}
+      style={
+        assistantMode === 'open'
+          ? { gridTemplateColumns: `272px minmax(0, 1fr) ${assistantWidth}px` }
+          : undefined
+      }
+    >
       <aside className="owner-sidebar">
         <a className="owner-brand" href="/owner" onClick={(event) => {
           event.preventDefault()
@@ -387,6 +430,17 @@ function NavIcon({ itemKey }: { itemKey: (typeof navigation)[number]['key'] }) {
           {renderSection()}
         </main>
       </div>
+      <OwnerAssistant
+        isOpen={assistantMode === 'open'}
+        isMinimized={assistantMode === 'minimized'}
+        isExpanded={isExpanded}
+        onOpen={() => setAssistantMode('open')}
+        onMinimize={() => setAssistantMode('minimized')}
+        onClose={() => setAssistantMode('closed')}
+        onToggleExpand={handleToggleExpand}
+        onResizeStart={handleResizeStart}
+        onUnauthorized={onUnauthorized}
+      />
     </div>
   )
 }

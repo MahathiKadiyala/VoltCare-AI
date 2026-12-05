@@ -14,6 +14,9 @@ _UNSUPPORTED_POLICY_TERMS = {
     "contact",
     "email",
     "hours",
+    "home",
+    "doorstep",
+    "pickup",
     "location",
     "open",
     "opening",
@@ -21,7 +24,11 @@ _UNSUPPORTED_POLICY_TERMS = {
     "policy",
     "policies",
     "refund",
+    "roadside",
     "warranty",
+    "payment",
+    "discounts",
+    "emergency",
 }
 _SERVICE_TERMS = {
     "charge",
@@ -37,6 +44,30 @@ _SERVICE_TERMS = {
 }
 _ASSISTANT_TERMS = {"assistant", "help", "support", "voltcare"}
 _BOOKING_TERMS = {"appointment", "book", "booking", "confirmed", "proposal"}
+_WEBSITE_PURPOSE_PHRASES = (
+    "what is the use of this website",
+    "what is voltcare",
+    "what can i do here",
+    "how does this website help",
+    "how can you help",
+    "can you help me",
+    "purpose of this application",
+    "purpose of this website",
+    "use of this website",
+    "about voltcare",
+    "i need help with my car",
+    "i need help with my vehicle",
+)
+_WEBSITE_PURPOSE_ANSWER = (
+    "VoltCare AI is an AI-powered vehicle service assistance platform for "
+    "conventional vehicles and electric vehicles.\n\n"
+    "You can:\n"
+    "1. Explore available vehicle services.\n"
+    "2. Ask questions about vehicle maintenance and configured services.\n"
+    "3. Submit vehicle service enquiries.\n"
+    "4. Request service appointments (appointment requests may require owner approval).\n"
+    "5. Raise complaints and check their status where tracking is configured."
+)
 _ASSISTANT_FACT = (
     "The assistant routes requests to the appropriate specialist and asks for "
     "missing details. Service and enquiry records use configured business data; "
@@ -57,7 +88,10 @@ def answer_configured_faq(
     services: list[PublicServiceResponse],
 ) -> str:
     """Answer only from verified application behavior and active service records."""
-    words = set(re.findall(r"[a-z0-9]+", query.casefold()))
+    lowered = query.casefold()
+    if any(phrase in lowered for phrase in _WEBSITE_PURPOSE_PHRASES):
+        return _WEBSITE_PURPOSE_ANSWER
+    words = set(re.findall(r"[a-z0-9]+", lowered))
     if words & _UNSUPPORTED_POLICY_TERMS:
         return _UNKNOWN_ANSWER
     if words & _BOOKING_TERMS:

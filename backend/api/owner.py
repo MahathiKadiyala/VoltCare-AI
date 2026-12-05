@@ -6,6 +6,7 @@ from uuid import UUID
 from fastapi import APIRouter, Depends, Query
 
 from backend.dependencies import current_owner, current_owner_for_write, get_storage
+from backend.owner_assistant import handle_owner_assistant_message
 from backend.schemas import (
     ActivityOwnerResponse,
     BookingDecisionResponse,
@@ -15,11 +16,17 @@ from backend.schemas import (
     BookingReschedule,
     BookingRescheduleResponse,
     BookingStatusUpdate,
+    ComplaintCreate,
     ComplaintOwnerResponse,
+    ComplaintResponse,
     ComplaintStatusUpdate,
     DashboardResponse,
+    EnquiryCreate,
     EnquiryOwnerResponse,
+    EnquiryResponse,
     EnquiryStatusUpdate,
+    OwnerAssistantRequest,
+    OwnerAssistantResponse,
     OwnerIdentity,
     ServiceCreate,
     ServiceOwnerResponse,
@@ -53,6 +60,20 @@ def enquiries(
     storage: PostgresStorage = Depends(get_storage),
 ) -> list[dict[str, Any]]:
     return storage.list_enquiries(limit, offset)
+
+
+@router.post("/enquiries", response_model=dict[str, Any], status_code=201)
+def create_enquiry(
+    payload: EnquiryCreate,
+    _owner: OwnerIdentity = Depends(current_owner_for_write),
+    storage: PostgresStorage = Depends(get_storage),
+) -> dict[str, Any]:
+    result = storage.submit_enquiry(payload.model_dump(mode="python"))
+    return {
+        "reference": result["enquiry_reference"],
+        "status": result["status"],
+        "message": "Enquiry saved.",
+    }
 
 
 @router.patch("/enquiries/{enquiry_id}/status", response_model=StatusChangeResponse)
@@ -209,6 +230,20 @@ def complaints(
     return storage.list_complaints(limit, offset)
 
 
+@router.post("/complaints", response_model=ComplaintResponse, status_code=201)
+def create_complaint(
+    payload: ComplaintCreate,
+    _owner: OwnerIdentity = Depends(current_owner_for_write),
+    storage: PostgresStorage = Depends(get_storage),
+) -> ComplaintResponse:
+    result = storage.submit_complaint(payload.model_dump(mode="python"))
+    return ComplaintResponse(
+        reference=result["reference"],
+        status=result["status"],
+        message="Complaint registered.",
+    )
+
+
 @router.patch("/complaints/{complaint_id}/status", response_model=StatusChangeResponse)
 def update_complaint_status(
     complaint_id: UUID,
@@ -289,3 +324,12 @@ def agent_activity(
     storage: PostgresStorage = Depends(get_storage),
 ) -> list[dict[str, Any]]:
     return storage.list_agent_activity(limit, offset)
+
+
+@router.post("/assistant", response_model=OwnerAssistantResponse)
+def owner_assistant(
+    payload: OwnerAssistantRequest,
+    _owner: OwnerIdentity = Depends(current_owner_for_write),
+    storage: PostgresStorage = Depends(get_storage),
+) -> OwnerAssistantResponse:
+    return handle_owner_assistant_message(payload.message, storage)

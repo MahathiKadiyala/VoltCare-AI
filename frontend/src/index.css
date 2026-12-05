@@ -1,29 +1,32 @@
 :root {
   /* Typography */
-  --font-sans: 'Segoe UI', system-ui, -apple-system, BlinkMacSystemFont, Arial, sans-serif;
-  --text-sm: 0.84375rem;  /* 13.5px - secondary labels */
-  --text-base: 0.9375rem; /* 15px - body, buttons & inputs */
-  --text-md: 1rem;        /* 16px - primary prose */
-  --text-lg: 1.09375rem;  /* 17.5px */
-  --text-xl: 1.375rem;    /* 22px */
+  --font-heading: 'Manrope', 'Inter', system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-sans: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --text-sm: 0.78125rem;  /* 12.5px - labels */
+  --text-base: 0.90625rem; /* 14.5px - body, buttons & inputs */
+  --text-md: 0.9375rem;   /* 15px - primary prose */
+  --text-lg: 1.0625rem;   /* 17px - card headings */
+  --text-xl: 1.375rem;    /* 22px - section headings */
   --text-2xl: 1.75rem;    /* 28px */
-  --text-hero: clamp(2rem, 3.8vw, 3.125rem);
+  --text-hero: clamp(1.75rem, 2.5vw, 2rem); /* 28-32px main headings */
 
-  /* Palette: Blue, White, Light Grey (WCAG AA compliant on white/light surfaces) */
+  /* Palette: Navy, Orange, White, Light Grey */
   --color-bg: #ffffff;
   --color-surface: #ffffff;
-  --color-surface-subtle: #f4f7fb;
-  --color-surface-tint: #eff5ff;
-  --color-surface-grey: #f1f5f9;
+  --color-surface-subtle: #f4f6f8;
+  --color-surface-tint: #fff4ed;
+  --color-surface-grey: #f4f6f8;
 
-  --color-navy: #0f2442;
-  --color-text: #1e293b;
-  --color-text-muted: #475569; /* >= 7:1 on white */
-  --color-blue: #1d4ed8;       /* >= 6.7:1 on white */
-  --color-blue-hover: #1e40af;
-  --color-blue-soft: #dbeafe;
-  --color-border: #dbe4f0;
-  --color-border-strong: #93b4e8;
+  --color-navy: #172e4d;
+  --color-orange: #e8793e;
+  --color-orange-hover: #d4652b;
+  --color-text: #172e4d;
+  --color-text-muted: #64748b;
+  --color-blue: #172e4d;
+  --color-blue-hover: #23436e;
+  --color-blue-soft: #fde8dc;
+  --color-border: #e2e8f0;
+  --color-border-strong: #cbd5e1;
 
   --color-success-bg: #ecfdf5;
   --color-success-text: #065f46;
